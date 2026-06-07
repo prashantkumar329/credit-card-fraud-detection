@@ -1,0 +1,60 @@
+"""
+CODTECH AI Internship
+
+Name: Prashant Kumar
+Intern ID: CITS3246
+
+Project Title: Credit Card Fraud Detection Using Machine Learning
+"""
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+print("Loading dataset...")
+
+data = pd.read_csv("creditcard.csv")
+
+print("Dataset Loaded Successfully")
+print("Shape:", data.shape)
+
+X = data.drop("Class", axis=1)
+y = data["Class"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+print("Training Model...")
+
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+
+print("Model Training Completed")
+
+y_pred = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print("\nAccuracy Score:")
+print(round(accuracy * 100, 2), "%")
+
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+sample_transaction = X_test.iloc[0:1]
+
+prediction = model.predict(sample_transaction)
+
+if prediction[0] == 1:
+    print("\nFraudulent Transaction Detected")
+else:
+    print("\nLegitimate Transaction")
